@@ -65,8 +65,8 @@
       <stop offset="1" stop-color="#2c2e3e" stop-opacity="0.85"/>
     </linearGradient>
     <linearGradient id="nocturne-light-text-muted" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6c6f85"/>
-      <stop offset="1" stop-color="#6c6f85" stop-opacity="0.85"/>
+      <stop offset="0" stop-color="#5c5f77"/>
+      <stop offset="1" stop-color="#5c5f77" stop-opacity="0.85"/>
     </linearGradient>
     <linearGradient id="nocturne-light-accent-primary" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2e7de9"/>
