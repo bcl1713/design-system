@@ -3,5 +3,5 @@
 # you run scripts/propagate.sh from, or absolute.
 #
 # Example:
-#   /srv/forge-nvme/hermes/workspace/homelab-dashboard
-#   /srv/forge-nvme/hermes/workspace/starlink-dashboard
+#   ~/workspace/homelab-dashboard
+#   ~/workspace/starlink-dashboard
