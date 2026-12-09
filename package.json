@@ -1,0 +1,25 @@
+{
+  "name": "@bcl/design-system",
+  "version": "1.0.0",
+  "description": "Nocturne design language — tokens, theme, components, and print/graphics mappings for bcl1713 projects.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "exports": {
+    "./web/theme.css": "./web/theme.css",
+    "./tokens.json": "./tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "DESIGN.md",
+    "web/theme.css",
+    "tokens.json"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bcl1713/design-system.git"
+  }
+}

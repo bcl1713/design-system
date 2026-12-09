@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Nocturne WeasyPrint example: light brief. Run:
+     weasyprint docs/example-brief.html example-brief.pdf
+     (swap print-tokens-light.css for print-tokens-dark.css for the dark variant) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nocturne Example Brief</title>
+  <link rel="stylesheet" href="print-tokens-light.css">
+  <link rel="stylesheet" href="nocturne.css">
+</head>
+<body>
+  <h1>Example Brief</h1>
+  <p>Print styles resolve every color through tokens — swap the token file to
+     re-theme without touching this document.</p>
+
+  <div class="card">
+    <strong>Forge</strong> — <span class="status-ok">healthy</span> ·
+    <strong>TrueNAS</strong> — <span class="status-warn">degraded pool</span> ·
+    <strong>Backups</strong> — <span class="status-err">failed 2d ago</span>
+  </div>
+
+  <h2>Telemetry</h2>
+  <table>
+    <thead>
+      <tr><th>Host</th><th>CPU</th><th>Mem</th><th>Uptime</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>forge</td><td>12%</td><td>31.2 GiB</td><td>42d</td></tr>
+      <tr><td>truenas</td><td>4%</td><td>9.8 GiB</td><td>118d</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Notes</h2>
+  <p>Monospace for data: <code>10.0.0.42:8443</code>, timestamps, logs.</p>
+</body>
+</html>

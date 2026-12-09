@@ -1,0 +1,17 @@
+/* GENERATED FILE - do not edit. Mirror of tokens.json themes.dark.
+/* Regenerate with: python scripts/generate.py */
+:root {
+  --bg-canvas: #181926;
+  --bg-surface: #212333;
+  --bg-elevated: #2a2d42;
+  --border-subtle: #343852;
+  --text-primary: #cdd6f4;
+  --text-muted: #939ab7;
+  --accent-primary: #7aa2f7;
+  --accent-secondary: #bb9af7;
+  --status-ok: #9ece6a;
+  --status-warn: #e0af68;
+  --status-err: #f7768e;
+  --radius-control: 0.375rem;
+  --radius-card: 0.625rem;
+}

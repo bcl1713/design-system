@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1464" height="264" viewBox="0 0 1464 264" role="img" aria-label="Nocturne token palette">
+  <defs>
+    <linearGradient id="nocturne-dark-bg-canvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#181926"/>
+      <stop offset="1" stop-color="#181926" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-bg-surface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#212333"/>
+      <stop offset="1" stop-color="#212333" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-bg-elevated" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2d42"/>
+      <stop offset="1" stop-color="#2a2d42" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-border-subtle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#343852"/>
+      <stop offset="1" stop-color="#343852" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-text-primary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdd6f4"/>
+      <stop offset="1" stop-color="#cdd6f4" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-text-muted" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#939ab7"/>
+      <stop offset="1" stop-color="#939ab7" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-accent-primary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7aa2f7"/>
+      <stop offset="1" stop-color="#7aa2f7" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-accent-secondary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bb9af7"/>
+      <stop offset="1" stop-color="#bb9af7" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-status-ok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ece6a"/>
+      <stop offset="1" stop-color="#9ece6a" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-status-warn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0af68"/>
+      <stop offset="1" stop-color="#e0af68" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-dark-status-err" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7768e"/>
+      <stop offset="1" stop-color="#f7768e" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-bg-canvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eff1f5"/>
+      <stop offset="1" stop-color="#eff1f5" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-bg-surface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-bg-elevated" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6e9ef"/>
+      <stop offset="1" stop-color="#e6e9ef" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-border-subtle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ccd0da"/>
+      <stop offset="1" stop-color="#ccd0da" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-text-primary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2e3e"/>
+      <stop offset="1" stop-color="#2c2e3e" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-text-muted" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6c6f85"/>
+      <stop offset="1" stop-color="#6c6f85" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-accent-primary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e7de9"/>
+      <stop offset="1" stop-color="#2e7de9" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-accent-secondary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7847bd"/>
+      <stop offset="1" stop-color="#7847bd" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-status-ok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#40a02b"/>
+      <stop offset="1" stop-color="#40a02b" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-status-warn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#df8e1d"/>
+      <stop offset="1" stop-color="#df8e1d" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="nocturne-light-status-err" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d20f39"/>
+      <stop offset="1" stop-color="#d20f39" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <text x="12" y="16" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#cdd6f4">Dark theme</text>
+  <rect x="12" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-bg-canvas)" stroke="#343852"/>
+  <text x="12" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">bg-canvas</text>
+  <rect x="144" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-bg-surface)" stroke="#343852"/>
+  <text x="144" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">bg-surface</text>
+  <rect x="276" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-bg-elevated)" stroke="#343852"/>
+  <text x="276" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">bg-elevated</text>
+  <rect x="408" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-border-subtle)" stroke="#343852"/>
+  <text x="408" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">border-subtle</text>
+  <rect x="540" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-text-primary)" stroke="#343852"/>
+  <text x="540" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">text-primary</text>
+  <rect x="672" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-text-muted)" stroke="#343852"/>
+  <text x="672" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">text-muted</text>
+  <rect x="804" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-accent-primary)" stroke="#343852"/>
+  <text x="804" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">accent-primary</text>
+  <rect x="936" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-accent-secondary)" stroke="#343852"/>
+  <text x="936" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">accent-secondary</text>
+  <rect x="1068" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-status-ok)" stroke="#343852"/>
+  <text x="1068" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">status-ok</text>
+  <rect x="1200" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-status-warn)" stroke="#343852"/>
+  <text x="1200" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">status-warn</text>
+  <rect x="1332" y="24" width="120" height="72" rx="6" fill="url(#nocturne-dark-status-err)" stroke="#343852"/>
+  <text x="1332" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">status-err</text>
+  <text x="12" y="122" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#cdd6f4">Light theme</text>
+  <rect x="12" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-bg-canvas)" stroke="#343852"/>
+  <text x="12" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">bg-canvas</text>
+  <rect x="144" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-bg-surface)" stroke="#343852"/>
+  <text x="144" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">bg-surface</text>
+  <rect x="276" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-bg-elevated)" stroke="#343852"/>
+  <text x="276" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">bg-elevated</text>
+  <rect x="408" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-border-subtle)" stroke="#343852"/>
+  <text x="408" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">border-subtle</text>
+  <rect x="540" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-text-primary)" stroke="#343852"/>
+  <text x="540" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">text-primary</text>
+  <rect x="672" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-text-muted)" stroke="#343852"/>
+  <text x="672" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">text-muted</text>
+  <rect x="804" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-accent-primary)" stroke="#343852"/>
+  <text x="804" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">accent-primary</text>
+  <rect x="936" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-accent-secondary)" stroke="#343852"/>
+  <text x="936" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">accent-secondary</text>
+  <rect x="1068" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-status-ok)" stroke="#343852"/>
+  <text x="1068" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">status-ok</text>
+  <rect x="1200" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-status-warn)" stroke="#343852"/>
+  <text x="1200" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">status-warn</text>
+  <rect x="1332" y="130" width="120" height="72" rx="6" fill="url(#nocturne-light-status-err)" stroke="#343852"/>
+  <text x="1332" y="216" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#939ab7">status-err</text>
+</svg>

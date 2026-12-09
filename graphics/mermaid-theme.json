@@ -1,0 +1,37 @@
+{
+  "description": "Nocturne Mermaid theme config. Values mirror tokens.json. Usage: mermaid.initialize({ startOnLoad: true, ...mermaidThemes.dark })",
+  "dark": {
+    "theme": "base",
+    "themeVariables": {
+      "background": "#181926",
+      "primaryColor": "#212333",
+      "primaryTextColor": "#cdd6f4",
+      "primaryBorderColor": "#343852",
+      "lineColor": "#939ab7",
+      "secondaryColor": "#2a2d42",
+      "tertiaryColor": "#bb9af7",
+      "edgeLabelBackground": "#212333",
+      "clusterBkg": "#212333",
+      "clusterBorder": "#343852",
+      "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "errorTextColor": "#f7768e"
+    }
+  },
+  "light": {
+    "theme": "base",
+    "themeVariables": {
+      "background": "#eff1f5",
+      "primaryColor": "#ffffff",
+      "primaryTextColor": "#2c2e3e",
+      "primaryBorderColor": "#ccd0da",
+      "lineColor": "#6c6f85",
+      "secondaryColor": "#e6e9ef",
+      "tertiaryColor": "#7847bd",
+      "edgeLabelBackground": "#ffffff",
+      "clusterBkg": "#ffffff",
+      "clusterBorder": "#ccd0da",
+      "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "errorTextColor": "#d20f39"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Downstream repos using @bcl/design-system — one repo path per line.
+# Lines starting with # are ignored. Paths may be relative to the directory
+# you run scripts/propagate.sh from, or absolute.
+#
+# Example:
+#   /srv/forge-nvme/hermes/workspace/homelab-dashboard
+#   /srv/forge-nvme/hermes/workspace/starlink-dashboard

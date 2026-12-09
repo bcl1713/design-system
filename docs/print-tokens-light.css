@@ -1,0 +1,15 @@
+/* GENERATED FILE - do not edit. Mirror of tokens.json themes.light.
+/* Regenerate with: python scripts/generate.py */
+:root {
+  --bg-canvas: #eff1f5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e6e9ef;
+  --border-subtle: #ccd0da;
+  --text-primary: #2c2e3e;
+  --text-muted: #6c6f85;
+  --accent-primary: #2e7de9;
+  --accent-secondary: #7847bd;
+  --status-ok: #40a02b;
+  --status-warn: #df8e1d;
+  --status-err: #d20f39;
+}
