@@ -53,7 +53,11 @@ APPROVED_FONTS = {
     "system-ui", "ui-sans-serif", "ui-monospace", "sans-serif", "monospace",
 }
 
-HEX_RE = re.compile(r"(?<![\w&])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-fA-F])")
+# Hex color literal. The trailing lookahead rejects identifier continuations so
+# ID selectors like `#add-open`, `#face{`, or `#fade-menu` are not mistaken for
+# 3-digit hex colors; a real color is only ever followed by `;`, `}`, `)`, `,`,
+# whitespace, or end-of-value — never a word char, hyphen, or `{`.
+HEX_RE = re.compile(r"(?<![\w&])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w\-{])")
 FUNC_RE = re.compile(r"\b(rgba?|hsla?)\s*\(")
 FONT_DECL_RE = re.compile(r"(?i)font-family\s*:\s*([^;\"'<>}]+)")
 FONT_NAME_RE = re.compile(r'"([^"]+)"|\'([^\']+)\'|([A-Za-z][A-Za-z0-9 _-]*)')
