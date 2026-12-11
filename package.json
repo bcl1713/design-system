@@ -1,6 +1,6 @@
 {
   "name": "@bcl/design-system",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Nocturne design language — tokens, theme, components, and print/graphics mappings for bcl1713 projects.",
   "type": "module",
   "license": "UNLICENSED",
