@@ -4,6 +4,13 @@
 Scans HTML, CSS, TSX, and SVG files and flags:
   1. Hardcoded color literals: #hex (3-8 digits), rgb()/rgba()/hsl()/hsla()
   2. Unapproved font families in `font-family:` declarations
+  3. Bare `:focus` selectors in CSS/TSX (DESIGN.md section 5: interactive
+     elements must use `:focus-visible`; `:focus-within` is a distinct
+     pseudo-class and stays allowed)
+  4. Unicode symbols/emojis (Unicode category S*, emoji planes) inside
+     `<nav>`, `<button>`, and `<a>` element text in HTML/TSX (DESIGN.md
+     section 5 iconography rule). Typographic punctuation (dashes, middle
+     dot, curly quotes) is allowed; raw icon glyphs and emojis are not.
 
 Approved fonts (DESIGN.md section 2): Inter, Geist, JetBrains Mono, Fira Code,
 plus generic/system fallbacks (system-ui, ui-sans-serif, ui-monospace,
@@ -25,9 +32,12 @@ from __future__ import annotations
 
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 SCAN_EXTS = {".html", ".css", ".tsx", ".svg"}
+FOCUS_EXTS = {".css", ".tsx"}    # bare-:focus check scope (section 5 focus states)
+MARKUP_EXTS = {".html", ".tsx"}  # nav/button/a glyph check scope (section 5 iconography)
 SKIP_DIRS = {".git", "node_modules", "dist", "build", ".next", "out", "coverage", "vendor", ".venv"}
 
 # Repo-relative files allowed to carry raw color values (all generated or the source of truth).
@@ -91,12 +101,86 @@ def check_font_families(line: str) -> list[str]:
     return findings
 
 
+# --- Section 5 checks: bare :focus selectors and markup glyphs -------------
+
+BARE_FOCUS_RE = re.compile(r":focus(?!-visible)(?!-within)")
+MARKUP_ELEMENT_RE = re.compile(r"<(nav|button|a)(?=[\s/>])", re.IGNORECASE)
+TAG_RE = re.compile(r"<[^>]*>")
+COMMENT_RE = re.compile(r"<!--.*?-->|{\s*/\*.*?\*/\s*}", re.DOTALL)
+
+
+def check_bare_focus(lineno: int, line: str) -> list[str]:
+    """Flag bare `:focus` selectors; `:focus-visible`/`:focus-within` are OK."""
+    if "lint-tokens:allow" in line:
+        return []
+    if BARE_FOCUS_RE.search(line):
+        return [
+            "%d: bare :focus selector — use :focus-visible (DESIGN.md section 5)"
+            % lineno
+        ]
+    return []
+
+
+def forbidden_glyph(char: str) -> bool:
+    """True for Unicode symbols/emojis; typographic punctuation is allowed."""
+    cp = ord(char)
+    if cp == 0x20E3 or 0x1F000 <= cp <= 0x1FAFF:  # keycap emoji, emoji planes
+        return True
+    return unicodedata.category(char).startswith("S")
+
+
+def iter_markup_spans(text: str) -> list[tuple[int, int, str]]:
+    """Outermost <nav>/<button>/<a> spans as (start, end, tag); nested ones drop."""
+    spans = []
+    for m in MARKUP_ELEMENT_RE.finditer(text):
+        tag = m.group(1).lower()
+        open_end = text.find(">", m.start())
+        if open_end == -1 or text[open_end - 1] == "/":
+            continue  # unterminated or self-closing: no text content
+        close = text.lower().find("</%s>" % tag, open_end)
+        if close == -1:
+            continue
+        spans.append((m.start(), close + len(tag) + 3, tag))
+    spans.sort(key=lambda s: (s[0], -s[1]))
+    outer: list[tuple[int, int, str]] = []
+    last_end = -1
+    for span in spans:
+        if span[0] >= last_end:
+            outer.append(span)
+            last_end = span[1]
+    return outer
+
+
+def check_markup_glyphs(text: str) -> list[str]:
+    """Flag Unicode symbols/emojis inside nav/button/a element text."""
+    findings = []
+    lines = text.splitlines()
+    for start, end, tag in iter_markup_spans(text):
+        content = COMMENT_RE.sub(" ", text[start:end])
+        content = TAG_RE.sub(" ", content)  # drop tags and their attributes
+        lineno = text.count("\n", 0, start) + 1
+        for char in content:
+            if char == "\n":
+                lineno += 1
+                continue
+            if not forbidden_glyph(char):
+                continue
+            if "lint-tokens:allow" in (lines[lineno - 1] if lineno <= len(lines) else ""):
+                continue
+            findings.append(
+                "%d: forbidden Unicode symbol %r (U+%04X) in <%s> element"
+                % (lineno, char, ord(char), tag)
+            )
+    return findings
+
+
 def lint_file(path: Path, root_hint: Path | None) -> list[str]:
     findings: list[str] = []
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError as exc:
         return ["unreadable: %s" % exc]
+    ext = path.suffix.lower()
     for lineno, line in enumerate(text.splitlines(), start=1):
         if "lint-tokens:allow" in line:
             continue
@@ -105,6 +189,10 @@ def lint_file(path: Path, root_hint: Path | None) -> list[str]:
         for m in FUNC_RE.finditer(line):
             findings.append("%d: hardcoded %s() color function" % (lineno, m.group(1)))
         findings.extend("%d: %s" % (lineno, f) for f in check_font_families(line))
+        if ext in FOCUS_EXTS:
+            findings.extend(check_bare_focus(lineno, line))
+    if ext in MARKUP_EXTS:
+        findings.extend(check_markup_glyphs(text))
     return findings
 
 
