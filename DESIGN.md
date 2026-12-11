@@ -20,3 +20,13 @@
 - Excess whitespace, giant hero sections, or gratuitous `p-8`/`p-12` padding in utility apps.
 - Pure `#000000` backgrounds or pure `#ffffff` text in dark mode.
 - Neon glow effects, heavy glassmorphism blur stacks, or generic purple-to-blue gradients.
+
+## 5. Component, Layout & Mobile Guardrails
+- **Iconography:** Standardize on a single vector icon library (e.g., Lucide) with uniform stroke weight (`1.5px–1.75px`) and sizing (`16px` nav/inline, `20px` headers). Raw Unicode glyphs (`◇`, `✦`, `◎`) and emojis are strictly forbidden in UI chrome.
+- **Focus States:** Never apply persistent focus borders to static headings or containers on load. Interactive elements must use `:focus-visible` (not `:focus`) and inherit `--radius-control` or `--radius-card`.
+- **Mobile Navigation:** Never collapse top-level navigation into a multi-row grid on mobile. Use a single compact top bar (`≤56px`) with a collapsible drawer or a single-row horizontally scrollable tab strip (`overflow-x-auto whitespace-nowrap`).
+- **Button Integrity:** Action buttons must use `whitespace-nowrap` so labels never wrap onto two lines; keep copy to 1–3 words. Secondary/ghost buttons must include a `1px solid var(--border-subtle)` border for light-mode affordance and explicit spacing (`gap-2` or `gap-3`) from adjacent actions.
+- **Monospace Overflow:** All container tags, image hashes, URLs, and paths inside cards must live in a `min-w-0` flex container with single-line `truncate` (`text-overflow: ellipsis`) so strings never break mid-word next to action icons.
+- **Card Density & Footers:** Limit entity cards to title, 1 status pill, and 1 concise metadata line; tuck verbose diagnostic or eligibility disclaimers into the inspect drawer or a tooltip. Standardize card footers so metadata uses a uniform layout across every card, with action icons pinned to a non-shrinking (`shrink-0`) right slot.
+- **Empty States:** Maximum one concise status line (≤15 words) plus 1–2 action controls. Multi-paragraph explanations in empty cards are forbidden.
+- **Peripheral Metadata:** Build versions, commit hashes, and environment strings belong strictly in a sidebar footer or terminal page footer—never floating between content cards.
