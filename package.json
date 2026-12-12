@@ -5,6 +5,9 @@
   "type": "module",
   "license": "UNLICENSED",
   "private": true,
+  "scripts": {
+    "check": "python3 scripts/lint-tokens.py && python3 -B scripts/check-contrast.py"
+  },
   "exports": {
     "./web/theme.css": "./web/theme.css",
     "./tokens.json": "./tokens.json",

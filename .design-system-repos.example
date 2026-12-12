@@ -1,7 +1,6 @@
-# Downstream repos using @bcl/design-system — one repo path per line.
-# Lines starting with # are ignored. Paths may be relative to the directory
-# you run scripts/propagate.sh from, or absolute.
-#
-# Example:
-#   ~/workspace/homelab-dashboard
-#   ~/workspace/starlink-dashboard
+# Paths are absolute or relative to the caller's working directory.
+# A bare path selects dependency bump, install, build and lint.
+# ../example-tailwind-app
+# Mirror entries select the canonical generator and never run consumer code.
+vendor:plain ../homelab-dashboard
+vendor:mission ../starlink-dashboard/frontend/mission-planner

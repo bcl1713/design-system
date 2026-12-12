@@ -29,22 +29,38 @@ daylight fallback; dark is the default.
 | `docs/` | Typst template + WeasyPrint stylesheets mapped to light tokens (dark brief variant included). |
 | `graphics/` | Mermaid theme config, Matplotlib/Plotly rcParams, generated SVG palette block. |
 | `scripts/lint-tokens.py` | Deterministic linter: flags hardcoded hex/RGB/HSL and unapproved fonts. Run before shipping. |
-| `scripts/generate.py` | Regenerates `tokens.json`, `docs/print-tokens-*.css`, and `graphics/svg-palette.svg` from `web/theme.css`. |
+| `scripts/generate.py` | Builds the JSON, print CSS, Typst, SVG and Mermaid mirrors from `web/theme.css`. |
 | `scripts/propagate.sh` | Bumps `@bcl/design-system` + rebuilds downstream repos in one pass. |
 | `docs/migration-checklist.md` | Phase 2 audit-and-refactor checklist for existing repos. |
 
 ## Token flow (single direction, no drift)
 
 ```
-web/theme.css  --generate.py-->  tokens.json  --generate.py-->  print-tokens-*.css, svg-palette.svg
-                                     |
-                                     +--> graphics/rcparams.py (matplotlib/plotly read at runtime)
+web/theme.css  --generate.py-->  tokens.json  -->  graphics/rcparams.py
+                            |->  docs/print-tokens-*.css
+                            |->  docs/nocturne.typ (layout from docs/nocturne.typ.in)
+                            |->  graphics/svg-palette.svg
+                            +->  graphics/mermaid-theme.json
 ```
 
-Never hand-edit generated files. Change `web/theme.css`, run `python scripts/generate.py`,
-run `python scripts/lint-tokens.py`, commit everything together.
+Edit colors in `web/theme.css` and the brief layout in `docs/nocturne.typ.in`.
+The generator replaces placeholders such as `{{accent-primary}}` with light
+theme colors so the generated Typst file remains standalone.
+Never hand-edit the mirrors. Run `python3 scripts/generate.py`, then
+`python3 -B -m unittest discover -s tests` and `npm run check`.
+The tests rebuild all six outputs from clean inputs and compare their bytes.
 
-## Lint before you ship
+## Check before you ship
+
+Run `npm run check` in this checkout (no install required). It runs token lint
+and `python3 -B scripts/check-contrast.py`. Both must pass. The gate checks
+both themes on canvas, surface and elevated with unrounded WCAG ratios.
+All text, including badges and enabled button labels at rest and hover, needs
+4.5:1. The separate large text/UI color floor is 3:1. Component checks read the
+static TSX variant maps and theme aliases. Keep these checks in sync if changing
+component structure. Pass an alternate tokens.json path for palette experiments.
+
+To lint consumer code separately
 
 ```bash
 python scripts/lint-tokens.py path/to/repo-or-files...   # defaults to cwd
@@ -55,10 +71,34 @@ script (generated mirrors only).
 
 ## Propagate token changes downstream
 
+Use a pinned Git dependency for Tailwind consumers that can fetch this public
+repository at build time. The package is private to npm publication. Public
+consumers can fetch Git without a deploy key. Keep mirrors for package-less
+sites and offline builds. Mission planner also needs public CSS, JSON and
+standalone SVGs, which importing the theme alone would leave stale.
+
+Prepare a local manifest using `.design-system-repos.example`. Paths resolve
+from the calling directory. Use one entry per line, without shell quoting or
+tilde expansion. A bare path retains the dependency workflow.
+`vendor:plain PATH` targets an app with `app/static/` and includes fonts.
+`vendor:mission PATH` targets the mission-planner directory with both CSS
+copies, custom-property JSON and one marked style per existing SVG.
+Keep these directories in place. Only generated style regions change in SVGs.
+
 ```bash
-./scripts/propagate.sh ~/code/homelab-dashboard ~/code/starlink-dashboard
-# or with no args: reads .design-system-repos (one repo path per line) from the repo root
+# Read-only mirror audit, skips dependency entries
+./scripts/propagate.sh --check --manifest .design-system-repos
+# After approval and merge, from a clean checkout of the approved revision
+DESIGN_SYSTEM_REF="$(git rev-parse HEAD)" ./scripts/propagate.sh --manifest .design-system-repos
 ```
+
+With no arguments the script uses `.design-system-repos`. Explicit dependency
+paths still work. The write command can install and build dependency repos.
+Mirror entries only run `python3 -B scripts/vendor-nocturne.py [--check] PROFILE PATH`.
+This validates tokens.json against theme.css, renders twice, compares SHA256
+digests, reports file deltas and verifies writes. Check mode exits nonzero
+on drift or errors. Review changes per repository before committing them.
+Copied components need separate updates.
 
 ## Consuming from non-JS contexts
 

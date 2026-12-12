@@ -2,13 +2,13 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const tones = {
-  neutral: "bg-elevated text-muted",
+  neutral: "bg-elevated text-primary",
   /** Mauve secondary highlight / tag. */
-  accent: "bg-accent-alt/15 text-accent-alt",
+  accent: "bg-accent-alt/15 text-primary",
   /** Health/validation success — status-ok reserved for system state. */
-  ok: "bg-ok/15 text-ok",
-  warn: "bg-warn/15 text-warn",
-  err: "bg-err/15 text-err",
+  ok: "bg-ok/15 text-primary",
+  warn: "bg-warn/15 text-primary",
+  err: "bg-err/15 text-primary",
 } as const;
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {

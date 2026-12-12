@@ -15,7 +15,7 @@ violations before its PR is merged.
 
 - [ ] Clone/locate `design-system` (github.com/bcl1713/design-system, branch `main`).
 - [ ] Install the `nocturne-design-system` Hermes skill and follow it for all visual work.
-- [ ] Confirm `python3 scripts/lint-tokens.py` runs clean inside the design-system repo itself.
+- [ ] Confirm `npm run check` (token lint and WCAG contrast) runs clean inside the design-system repo itself.
 
 ## Step 1 — Inventory & baseline audit (per repo)
 
@@ -56,7 +56,7 @@ For each repo with visual output (web apps, dashboards, docs sites, graphics):
 - [ ] `python3 <design-system>/scripts/lint-tokens.py <repo>` → **0 violations** (paste output into the PR).
 - [ ] Repo builds clean (`npm run build` or equivalent) — local only, no CI.
 - [ ] Visual smoke: dark mode default + `data-theme="light"` fallback; check contrast on text-muted over bg-surface and accent-on-canvas buttons.
-- [ ] Grep sanity: no `#000`/`#fff` pure backgrounds/text in dark mode; no new hex anywhere outside theme.css.
+- [ ] Grep sanity: check for pure black backgrounds and pure white text in dark mode. Keep color literals in `web/theme.css` and its generated mirrors only.
 
 ## Step 5 — Propagate & report
 

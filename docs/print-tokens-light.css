@@ -7,9 +7,9 @@
   --border-subtle: #ccd0da;
   --text-primary: #2c2e3e;
   --text-muted: #5c5f77;
-  --accent-primary: #2e7de9;
+  --accent-primary: #145abb;
   --accent-secondary: #7847bd;
-  --status-ok: #40a02b;
-  --status-warn: #df8e1d;
-  --status-err: #d20f39;
+  --status-ok: #2f741f;
+  --status-warn: #8e5b13;
+  --status-err: #c80e36;
 }

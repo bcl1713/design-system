@@ -2,7 +2,8 @@
 # Nocturne propagation — bump @bcl/design-system and rebuild downstream repos in one pass.
 #
 # Usage:
-#   scripts/propagate.sh [repo-dir ...]
+#   scripts/propagate.sh [--check] [--manifest FILE | repo-dir ...]
+#     --check verifies mirrors without writes and skips dependency repos.
 #     With no args, reads repo paths (one per line) from
 #     <design-system-root>/.design-system-repos  (see .design-system-repos.example)
 #
@@ -24,13 +25,35 @@ PKG="${DESIGN_SYSTEM_PKG:-github:bcl1713/design-system}"
 SPEC="${PKG}#${REF}"
 
 declare -a REPOS=()
-if [ "$#" -gt 0 ]; then
-  REPOS=("$@")
-elif [ -f "$ROOT/.design-system-repos" ]; then
-  mapfile -t REPOS < <(grep -vE '^[[:space:]]*(#|$)' "$ROOT/.design-system-repos")
+CHECK=()
+if [[ ${1:-} == --check ]]; then
+  CHECK=(--check)
+  shift
+fi
+if [[ $# == 0 || $1 == --manifest ]]; then
+  manifest="$ROOT/.design-system-repos"
+  if (( $# )); then
+    if [[ $# != 2 || -z ${2:-} || ${2:-} == -* ]]; then
+      echo "usage: propagate.sh [--check] --manifest FILE" >&2
+      exit 2
+    fi
+    manifest="$2"
+  fi
+  if [[ ! -f $manifest || ! -r $manifest ]]; then
+    echo "manifest must be a readable regular file: $manifest" >&2
+    exit 2
+  fi
+  while IFS= read -r line || [[ -n $line ]]; do
+    [[ $line =~ ^[[:space:]]*(#|$) ]] || REPOS+=("$line")
+  done < "$manifest"
 else
-  echo "error: no repo args and no $ROOT/.design-system-repos" >&2
-  exit 2
+  for arg in "$@"; do
+    if [[ $arg == -* ]]; then
+      echo "unexpected option $arg (place --check before targets)" >&2
+      exit 2
+    fi
+  done
+  REPOS=("$@")
 fi
 
 pick_manager() {
@@ -46,6 +69,21 @@ declare -a FAILED=()
 declare -a SKIPPED=()
 
 for repo in "${REPOS[@]}"; do
+  if [[ $repo =~ ^[[:space:]]*vendor: ]]; then
+    if [[ $repo =~ ^[[:space:]]*vendor:(plain|mission)[[:space:]]+(.+)$ ]]; then
+      python3 -B "$SCRIPT_DIR/vendor-nocturne.py" "${CHECK[@]}" \
+        "${BASH_REMATCH[1]}" -- "${BASH_REMATCH[2]}" || FAILED+=("$repo")
+    else
+      echo "invalid vendor entry: $repo" >&2
+      FAILED+=("$repo")
+    fi
+    continue
+  fi
+  if (( ${#CHECK[@]} )); then
+    echo "SKIP  $repo (dependency repo, mirror check only)"
+    SKIPPED+=("$repo")
+    continue
+  fi
   # Resolve to an absolute path.
   if [ ! -d "$repo" ]; then
     echo "SKIP  $repo (not a directory)"
