@@ -69,24 +69,24 @@
       <stop offset="1" stop-color="#5c5f77" stop-opacity="0.85"/>
     </linearGradient>
     <linearGradient id="nocturne-light-accent-primary" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2e7de9"/>
-      <stop offset="1" stop-color="#2e7de9" stop-opacity="0.85"/>
+      <stop offset="0" stop-color="#145abb"/>
+      <stop offset="1" stop-color="#145abb" stop-opacity="0.85"/>
     </linearGradient>
     <linearGradient id="nocturne-light-accent-secondary" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7847bd"/>
       <stop offset="1" stop-color="#7847bd" stop-opacity="0.85"/>
     </linearGradient>
     <linearGradient id="nocturne-light-status-ok" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#40a02b"/>
-      <stop offset="1" stop-color="#40a02b" stop-opacity="0.85"/>
+      <stop offset="0" stop-color="#2f741f"/>
+      <stop offset="1" stop-color="#2f741f" stop-opacity="0.85"/>
     </linearGradient>
     <linearGradient id="nocturne-light-status-warn" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#df8e1d"/>
-      <stop offset="1" stop-color="#df8e1d" stop-opacity="0.85"/>
+      <stop offset="0" stop-color="#8e5b13"/>
+      <stop offset="1" stop-color="#8e5b13" stop-opacity="0.85"/>
     </linearGradient>
     <linearGradient id="nocturne-light-status-err" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d20f39"/>
-      <stop offset="1" stop-color="#d20f39" stop-opacity="0.85"/>
+      <stop offset="0" stop-color="#c80e36"/>
+      <stop offset="1" stop-color="#c80e36" stop-opacity="0.85"/>
     </linearGradient>
   </defs>
   <text x="12" y="16" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#cdd6f4">Dark theme</text>

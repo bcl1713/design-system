@@ -18,7 +18,7 @@
 
 ## 4. Anti-Patterns (Strictly Forbidden)
 - Excess whitespace, giant hero sections, or gratuitous `p-8`/`p-12` padding in utility apps.
-- Pure `#000000` backgrounds or pure `#ffffff` text in dark mode.
+- Pure black backgrounds or pure white text in dark mode.
 - Neon glow effects, heavy glassmorphism blur stacks, or generic purple-to-blue gradients.
 
 ## 5. Component, Layout & Mobile Guardrails
