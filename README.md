@@ -94,11 +94,31 @@ DESIGN_SYSTEM_REF="$(git rev-parse HEAD)" ./scripts/propagate.sh --manifest .des
 
 With no arguments the script uses `.design-system-repos`. Explicit dependency
 paths still work. The write command can install and build dependency repos.
-Mirror entries only run `python3 -B scripts/vendor-nocturne.py [--check] PROFILE PATH`.
+Mirror entries use `python3 -B scripts/vendor-nocturne.py [--check] PROFILE PATH`.
 This validates tokens.json against theme.css, renders twice, compares SHA256
 digests, reports file deltas and verifies writes. Check mode exits nonzero
 on drift or errors. Review changes per repository before committing them.
 Copied components need separate updates.
+
+### Graph mirrors
+
+`vendor:workmap PATH` updates `nocturne.css`. `vendor:backstory PATH` writes
+only `static/src/nocturne-graph.css`. Rebuild Backstory separately with
+`npm run build` after updating the mirror.
+
+For Backstory checks, provide a trusted native esbuild 0.28.2 executable
+outside the target checkout on `PATH` or set `ESBUILD_BINARY_PATH` to its
+absolute path. The override takes precedence. A missing, incompatible or
+failing builder makes the check fail. No packages are installed and no
+downstream build scripts run.
+
+After verifying the mirror, `--check` bundles `static/src/graph.css` and its
+imports from the Backstory directory with `--bundle --format=esm --minify
+--log-level=info`. It compares stdout byte for byte with `static/graph.css`
+without writing files. Keep these options and the version in sync with
+Backstory's `scripts/build-assets.mjs` and `package.json`. This checks CSS
+freshness only. It does not validate the intended gradient behavior, other
+assets or what a deployed server returns.
 
 ## Consuming from non-JS contexts
 

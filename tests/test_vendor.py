@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -25,10 +26,97 @@ class Vendor(unittest.TestCase):
         self.manifest = self.root / "repos"
         self.manifest.write_text("# test\nvendor:plain plain app\nvendor:mission mission\n")
 
-    def propagate(self, *args):
+    def propagate(self, *args, env=None):
         return subprocess.run(["bash", ROOT / "scripts/propagate.sh", *args,
-                               "--manifest", self.manifest], cwd=self.root,
+                               "--manifest", self.manifest], cwd=self.root, env=env,
                               capture_output=True, text=True)
+
+    def graph_fixture(self):
+        self.manifest.write_text("vendor:workmap mission\nvendor:backstory plain app\n")
+        graph = self.root / "plain app/static/src/nocturne-graph.css"
+        graph.parent.mkdir(parents=True)
+        self.assertEqual(self.propagate().returncode, 0)
+        source = graph.with_name("graph.css")
+        source.write_text('@import "./nocturne-graph.css";\n.panel { color: red }\n'
+                          '@media (forced-colors: none) { .graph-map[data-renderer=webgl] '
+                          '{ background-image: var(--graph-background) } }\n')
+        bundle = graph.parents[1] / "graph.css"
+        header, rule = graph.read_text().split(".graph-map {")
+        fresh = (".graph-map{" + rule.strip().replace(";\n}", "}") +
+                 ".panel{color:red}@media(forced-colors:none){.graph-map[data-renderer=webgl]"
+                 "{background-image:var(--graph-background)}}\n" + header)
+        bundle.write_text(fresh)
+        # Replay two compiler outputs without requiring a system esbuild for unit tests.
+        builder = self.root / "trusted esbuild"
+        builder.write_text(f"""#!/usr/bin/env python3
+import sys
+from pathlib import Path
+if sys.argv[1:] == ["--version"]:
+    print("0.28.2")
+    sys.exit()
+assert sorted(sys.argv[1:]) == sorted(["static/src/graph.css", "--bundle", "--format=esm",
+                                     "--minify", "--log-level=info"])
+css = Path("static/src/graph.css").read_text()
+assert "red" in css or "blue" in css
+print({fresh!r}.replace("color:red", "color:blue" if "blue" in css else "color:red"), end="")
+""")
+        builder.chmod(0o755)
+        self.builder = builder
+        return graph, source, bundle
+
+    def graph_check(self):
+        return self.propagate("--check", env=dict(os.environ, ESBUILD_BINARY_PATH=str(self.builder)))
+
+    def test_unrelated_graph_source_drift(self):
+        _, source, bundle = self.graph_fixture()
+        fresh = bundle.read_bytes()
+        source.write_text(source.read_text().replace("red", "blue"))
+        result = self.graph_check()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(f"DRIFT {bundle}", result.stdout)
+        self.assertEqual(bundle.read_bytes(), fresh)
+
+    def test_served_graph_media_drift(self):
+        _, _, bundle = self.graph_fixture()
+        changed = bundle.read_bytes().replace(b"forced-colors:none", b"forced-colors:active")
+        bundle.write_bytes(changed)
+        result = self.graph_check()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(f"DRIFT {bundle}", result.stdout)
+        self.assertEqual(bundle.read_bytes(), changed)
+
+    def test_graph_builder_required(self):
+        _, source, _ = self.graph_fixture()
+        source.write_text("invalid")
+        self.assertEqual(self.graph_check().returncode, 1)
+        source.write_text(".panel { color: red }")
+        self.builder.write_text("#!/bin/sh\necho 0.27.0\n")
+        self.assertIn("0.28.2", self.graph_check().stderr)
+        self.builder.unlink()
+        self.assertEqual(self.graph_check().returncode, 1)
+
+    def test_graph_rejects_downstream_builder(self):
+        _, source, _ = self.graph_fixture()
+        self.builder = self.builder.rename(source.parent / "esbuild")
+        result = self.graph_check()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("refusing downstream", result.stderr)
+
+    def test_graph_mirrors(self):
+        graph, _, bundle = self.graph_fixture()
+        fresh = bundle.read_text()
+        bundle.write_text(fresh.replace("70%", "80%"))
+        result = self.graph_check()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(f"DRIFT {bundle}", result.stdout)
+        bundle.write_text(fresh)
+        result = self.graph_check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        digest = hashlib.sha256((ROOT / "web/theme.css").read_bytes()).hexdigest()
+        for path in (graph, self.app / "nocturne.css"):
+            self.assertIn(digest, path.read_text())
+            path.write_text(path.read_text().replace("--graph-background", "--stale"))
+        self.assertEqual(self.propagate("--check").stdout.count("DRIFT"), 2)
 
     def test_mixed(self):
         dep = self.root / "dep"

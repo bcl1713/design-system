@@ -39,6 +39,11 @@
   --status-err: #c80e36;
 }
 
+/* Web-only image for live graphs. Resolve the stops in each theme. */
+:root, [data-theme="light"] {
+  --graph-background: radial-gradient(var(--bg-surface) 0%, var(--bg-canvas) 70%);
+}
+
 @theme inline {
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);

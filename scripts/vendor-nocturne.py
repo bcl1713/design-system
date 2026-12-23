@@ -5,8 +5,11 @@ from __future__ import annotations
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 
 import generate
 
@@ -29,8 +32,19 @@ def render(profile, repo):
     if profile == "plain":
         declarations = [f"  {m.group()}" for m in generate.FONT_RE.finditer(css)]
         blocks.append(":root {\n" + "\n".join(declarations) + "\n}")
+    source = "local checkout" if profile in ("workmap", "backstory") else f"v{tokens['version']}"
     header = (f"{HEADER}\n * Source: bcl1713/design-system web/theme.css "
-              f"(v{tokens['version']})\n * SHA256: {digest}\n */\n")
+              f"({source})\n * SHA256: {digest}\n */\n")
+    if profile in ("workmap", "backstory"):
+        graph, = (m.group().strip() for m in generate.DECL_RE.finditer(css)
+                  if m["name"] == "--graph-background")
+        if profile == "backstory":
+            # Resolve on the map, where imported palettes supply both stops.
+            graph = graph.replace("--bg-surface", "--surface").replace("--bg-canvas", "--background")
+            header = header.replace("DO NOT EDIT.", "DO NOT EDIT. @preserve")
+            rule = f".graph-map {{\n  {graph}\n}}\n"
+            return {repo / "static/src/nocturne-graph.css": (header + rule).encode()}
+        blocks.append(':root, [data-theme="light"] {\n  ' + graph + '\n}')
     lines = "\n\n".join(blocks).splitlines()
     mirror = header + "".join(
         line + (" /* lint-tokens:allow generated mirror */" if "#" in line else "") + "\n"
@@ -38,6 +52,9 @@ def render(profile, repo):
     )
     if profile == "plain":
         return {repo / "app/static/nocturne-tokens.css": mirror.encode()}
+
+    if profile == "workmap":
+        return {repo / "nocturne.css": mirror.encode()}
 
     data = {
         "generatedBy": "scripts/vendor-nocturne.py",
@@ -68,6 +85,28 @@ def validate_path(repo, path):
         raise ValueError(f"missing directory or symlink in {path}")
 
 
+def build_graph_css(repo):
+    entry = "static/src/graph.css"
+    validate_path(repo, repo / entry)
+    binary = os.environ.get("ESBUILD_BINARY_PATH", shutil.which("esbuild"))
+    if not binary:
+        raise ValueError("set ESBUILD_BINARY_PATH to a trusted esbuild 0.28.2 executable")
+    builder = Path(binary).resolve(strict=True)
+    if builder.is_relative_to(repo):
+        raise ValueError(f"refusing downstream esbuild executable {builder}")
+
+    def run(*args):
+        result = subprocess.run([builder, *args], cwd=repo, stdout=subprocess.PIPE)
+        if result.returncode:
+            raise ValueError(f"esbuild exited with {result.returncode} in {repo}")
+        return result.stdout
+
+    if run("--version").strip() != b"0.28.2":
+        raise ValueError(f"Backstory requires esbuild 0.28.2, check {builder}")
+    # Match scripts/build-assets.mjs, with one entry and no output path for stdout.
+    return run(entry, "--bundle", "--format=esm", "--minify", "--log-level=info")
+
+
 def propagate(profile, repo, check):
     files = render(profile, repo)
     repeated = render(profile, repo)
@@ -93,6 +132,14 @@ def propagate(profile, repo, check):
                 raise ValueError(f"refusing to replace unrecognized file {path}")
         changes[path] = (before, after)
 
+    if check and profile == "backstory" and not changes:
+        bundle = repo / "static/graph.css"
+        validate_path(repo, bundle)
+        expected = build_graph_css(repo)
+        if not expected or not bundle.exists() or bundle.read_bytes() != expected:
+            print(f"DRIFT {bundle} (run npm run build in {repo})")
+            return 1
+
     for path, (before, after) in changes.items():
         if not check:
             path.write_bytes(files[path])
@@ -104,7 +151,7 @@ def propagate(profile, repo, check):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=("plain", "mission"))
+    parser.add_argument("profile", choices=("plain", "mission", "workmap", "backstory"))
     parser.add_argument("directory", type=Path)
     parser.add_argument("--check", action="store_true", help="report drift without writing")
     args = parser.parse_args()
