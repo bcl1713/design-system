@@ -70,7 +70,7 @@ declare -a SKIPPED=()
 
 for repo in "${REPOS[@]}"; do
   if [[ $repo =~ ^[[:space:]]*vendor: ]]; then
-    if [[ $repo =~ ^[[:space:]]*vendor:(plain|mission)[[:space:]]+(.+)$ ]]; then
+    if [[ $repo =~ ^[[:space:]]*vendor:(plain|mission|workmap|backstory)[[:space:]]+(.+)$ ]]; then
       python3 -B "$SCRIPT_DIR/vendor-nocturne.py" "${CHECK[@]}" \
         "${BASH_REMATCH[1]}" -- "${BASH_REMATCH[2]}" || FAILED+=("$repo")
     else

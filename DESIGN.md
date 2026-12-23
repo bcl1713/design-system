@@ -13,13 +13,14 @@
 
 ## 3. Color Usage
 - Never hardcode hex, RGB, or HSL values in components. Use semantic tokens exclusively.
+- Graph canvases may use one subtle neutral gradient via `--graph-background`, which blends `--bg-surface` and `--bg-canvas`.
 - **Accent discipline:** `--accent-primary` (sapphire) for primary actions and active states; `--accent-secondary` (mauve) for secondary highlights or tags.
 - **Semantic states:** Reserve `--status-ok`, `--status-warn`, and `--status-err` strictly for system health, alerts, and validation.
 
 ## 4. Anti-Patterns (Strictly Forbidden)
 - Excess whitespace, giant hero sections, or gratuitous `p-8`/`p-12` padding in utility apps.
 - Pure black backgrounds or pure white text in dark mode.
-- Neon glow effects, heavy glassmorphism blur stacks, or generic purple-to-blue gradients.
+- Neon glow effects, heavy glassmorphism blur stacks, or decorative purple-to-blue gradients.
 
 ## 5. Component, Layout & Mobile Guardrails
 - **Iconography:** Standardize on a single vector icon library (e.g., Lucide) with uniform stroke weight (`1.5px–1.75px`) and sizing (`16px` nav/inline, `20px` headers). Raw Unicode glyphs (`◇`, `✦`, `◎`) and emojis are strictly forbidden in UI chrome.
